@@ -1,0 +1,1 @@
+import {http} from './http';export const adminApi={overview:()=>http('/admin/stats/overview'),daily:()=>http('/admin/stats/daily-totals'),users:()=>http('/admin/users'),perDay:q=>http('/admin/stats/requests-per-user-per-day?'+new URLSearchParams(q))};

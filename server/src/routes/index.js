@@ -1,0 +1,1 @@
+import {Router} from 'express';import auth from './auth.routes.js';import notes from './note.routes.js';import ai from './ai.routes.js';import admin from './admin.routes.js';const r=Router();r.use('/auth',auth);r.use('/notes',notes);r.use('/ai',ai);r.use('/admin',admin);export default r;

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Environment files (never commit secrets)
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+
+# Allow example files for documentation
+!.env.example
+!server/.env.example
+!client/.env.example

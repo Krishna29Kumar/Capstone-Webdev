@@ -1,0 +1,1 @@
+import {http} from './http';export const authApi={login:(body)=>http('/auth/login',{method:'POST',body,auth:false}),register:(body)=>http('/auth/register',{method:'POST',body,auth:false}),me:()=>http('/auth/me')};

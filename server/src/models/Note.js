@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},title:{type:String,required:true,trim:true,maxlength:140},content:{type:String,required:true,maxlength:50000},tags:[{type:String,trim:true,maxlength:30}],isPinned:{type:Boolean,default:false}},{timestamps:true}); schema.index({title:'text',content:'text'}); export default mongoose.model('Note',schema);

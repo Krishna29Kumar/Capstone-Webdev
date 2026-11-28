@@ -1,0 +1,2 @@
+import jwt from 'jsonwebtoken'; import {env} from '../config/env.js'; import User from '../models/User.js'; import AppError from '../utils/AppError.js';
+export async function authenticate(req,res,next){try{const token=req.headers.authorization?.replace(/^Bearer\s+/i,''); if(!token) throw new AppError('Please sign in',401,'AUTH_REQUIRED'); const p=jwt.verify(token,env.jwtSecret); const user=await User.findById(p.id).select('-password'); if(!user) throw new AppError('Account not found',401,'AUTH_REQUIRED'); req.user=user; next()}catch(e){next(e)}}

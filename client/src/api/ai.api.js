@@ -1,0 +1,1 @@
+import {http} from './http';export const aiApi={summary:id=>http(`/ai/notes/${id}/summary`,{method:'POST',body:{}}),questions:(id,body)=>http(`/ai/notes/${id}/questions`,{method:'POST',body}),history:q=>http('/ai/history?'+new URLSearchParams(q))};

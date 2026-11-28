@@ -1,0 +1,3 @@
+import mongoose from 'mongoose'; import bcrypt from 'bcrypt';
+const schema=new mongoose.Schema({name:{type:String,required:true,trim:true,maxlength:80},email:{type:String,required:true,unique:true,lowercase:true,trim:true,index:true},password:{type:String,required:true,select:false},role:{type:String,enum:['student','admin'],default:'student'}},{timestamps:true});
+schema.pre('save',async function(){if(this.isModified('password')) this.password=await bcrypt.hash(this.password,10)}); schema.methods.checkPassword=function(p){return bcrypt.compare(p,this.password)}; export default mongoose.model('User',schema);

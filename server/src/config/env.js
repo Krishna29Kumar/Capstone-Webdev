@@ -1,0 +1,2 @@
+import dotenv from 'dotenv'; dotenv.config();
+export const env={port:process.env.PORT||4000,mongoUri:process.env.MONGO_URI,jwtSecret:process.env.JWT_SECRET||'dev-only-change-me',jwtExpires:process.env.JWT_EXPIRES_IN||'7d',clientUrl:process.env.CLIENT_URL||'http://localhost:5173',aiUrl:process.env.AI_API_URL,aiKey:process.env.AI_API_KEY,aiModel:process.env.AI_MODEL||'gemini-3.5-flash',limitWindow:Number(process.env.RATE_LIMIT_WINDOW_MS)||60000,limitMax:Number(process.env.RATE_LIMIT_MAX)||10};

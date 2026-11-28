@@ -1,0 +1,1 @@
+import {http} from './http';export const notesApi={list:q=>http('/notes?'+new URLSearchParams(q)),get:id=>http('/notes/'+id),create:body=>http('/notes',{method:'POST',body}),update:(id,body)=>http('/notes/'+id,{method:'PUT',body}),remove:id=>http('/notes/'+id,{method:'DELETE'})};

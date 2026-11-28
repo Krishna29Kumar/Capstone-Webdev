@@ -1,0 +1,4 @@
+import mongoose from 'mongoose'; import AppError from '../utils/AppError.js';
+export const validateAuth=(req,res,next)=>{const {name,email,password}=req.body||{};if(req.path.endsWith('register')&&(!name||name.trim().length>80))return next(new AppError('Please enter your name',400,'VALIDATION'));if(!/^\S+@\S+\.\S+$/.test(email||''))return next(new AppError('Enter a valid email address',400,'VALIDATION'));if(typeof password!=='string'||password.length<8)return next(new AppError('Password must be at least 8 characters',400,'VALIDATION'));next()};
+export const validateNote=(req,res,next)=>{const {title,content}=req.body||{};if(!title?.trim()||title.length>140||!content?.trim()||content.length>50000)return next(new AppError('Title and content are required (within length limits)',400,'VALIDATION'));next()};
+export const validateId=(req,res,next)=>mongoose.isValidObjectId(req.params.id||req.params.noteId)?next():next(new AppError('Invalid identifier',400,'BAD_ID'));

@@ -1,0 +1,1 @@
+import app from './app.js';import connectDB from './config/db.js';import {env} from './config/env.js';await connectDB(env.mongoUri);app.listen(env.port,()=>console.log(`StudyBuddy API listening on ${env.port}`));

@@ -1,0 +1,1 @@
+export {useNotes as default} from '../context/NotesContext';

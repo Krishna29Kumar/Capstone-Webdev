@@ -1,0 +1,2 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},note:{type:mongoose.Schema.Types.ObjectId,ref:'Note'},type:{type:String,enum:['summary','questions'],required:true},prompt:String,inputLength:Number,response:String,status:{type:String,enum:['success','failed'],required:true},errorMessage:String,durationMs:Number,model:String},{timestamps:{createdAt:true,updatedAt:false}}); schema.index({user:1,createdAt:-1}); export default mongoose.model('AIRequest',schema);
